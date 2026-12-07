@@ -23,11 +23,11 @@
     "typescript": "catalog:"
   },
   "dependencies": {
-    "@apollo/client": "^4.2.12",
-    "@apollo/server": "^5.5.1",
+    "@apollo/client": "^4.3.9",
+    "@apollo/server": "^5.5.4",
     "@graphql-tools/merge": "^9.2.8",
     "graphql": "catalog:",
-    "mongodb": "^7.8.0",
-    "mongoose": "^9.12.1"
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.2"
   }
 }
