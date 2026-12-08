@@ -38,6 +38,8 @@ allowBuilds:
 
 overrides:
   '@amsterdam/design-system-react': ^4.4.0
+  # @azure/monitor-opentelemetry 1.21.0 (latest) pins ^0.221.0; GHSA fix is in 0.222.0.
+  '@azure/monitor-opentelemetry>@opentelemetry/instrumentation-http': ^0.222.0
   '@azure/msal-react': 5.5.5
   '@opentelemetry/otlp-transformer>protobufjs': ^8.3.0
   '@opentelemetry/propagator-jaeger': ^2.9.0
@@ -54,9 +56,13 @@ overrides:
   # GHSA-g3hv-75wg-m249 is fixed only in minimatch 11. typescript-eslint, nodemon and
   # graphql-config still ask for ^10 in their latest releases, and only call the
   # minimatch(path, pattern, options) function, which 11 keeps unchanged.
-  'minimatch@10': ^11.0.8
+  'minimatch@10': ^11.0.10
   'nanoid@3': ^3.3.18
   rollup: ^4.60.3
+  # skills (latest 1.10.1) still asks for tar ^7.5.22; the tar advisories are fixed
+  # only in 8.0.0. skills only calls tar.x({ file, cwd, filter, strict, ... }),
+  # which tar 8 keeps. Dev-only CLI, skipped in CI (SKIP_SKILLS_INSTALL=1).
+  'skills>tar': ^8.0.0
   typescript: 6.0.3
 
 auditConfig:
